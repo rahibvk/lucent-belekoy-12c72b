@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDAUREX — Care &amp; Produce Storage Guide</title>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --primary: #1E3A2F;
+      --primary-hover: #152A22;
+      --text: #1F2421;
+      --muted: #5C6660;
+      --border: #E2DDD3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    ul.tips {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    ul.tips li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    ul.tips li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .storage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 440px) {
+      .storage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .storage-box {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .storage-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .feedback-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .feedback-box h2 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .feedback-box p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-amazon {
+      display: inline-block;
+      width: 100%;
+      padding: 15px 20px;
+      background-color: var(--primary);
+      color: #F7F4EF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      text-align: center;
+    }
+
+    .btn-amazon:hover,
+    .btn-amazon:active {
+      background-color: var(--primary-hover);
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Discreet ASIN Switcher for Testing */
+    .test-bar {
+      margin-top: 36px;
+      padding: 14px;
+      border: 1px dashed #C5BEB2;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .test-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .test-bar input {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      text-transform: uppercase;
+    }
+
+    .test-bar button {
+      padding: 7px 12px;
+      border: 1px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .test-bar button:hover {
+      background: var(--primary);
+      color: #F7F4EF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">INDAUREX</div>
+      <h1>Care &amp; Produce Storage Guide</h1>
+      <p class="subtitle">10-Pack • 10x13 inch • 100% Cotton Mesh Produce Bags</p>
+    </header>
+
+    <section class="card">
+      <h2>Washing &amp; Care Instructions</h2>
+      <ul class="tips">
+        <li><strong>Cold Wash Only:</strong> Machine wash cold on a gentle cycle or hand wash with mild detergent to prevent natural 100% cotton shrinkage.</li>
+        <li><strong>Air Dry Flat or Hang:</strong> Do not tumble dry. Reshape while damp and air dry completely before storing.</li>
+        <li><strong>Zipper Care:</strong> Zip bags closed before machine washing to protect the front mesh window and stitching.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Keep Produce Fresh Longer</h2>
+      <div class="storage-grid">
+        <div class="storage-box">
+          <strong>Crisper Drawer (Fridge)</strong>
+          Leafy greens, herbs, carrots, broccoli, and berries. Lightly mist the cotton bag to lock in humidity.
+        </div>
+        <div class="storage-box">
+          <strong>Cool Pantry (Dry)</strong>
+          Onions, garlic, potatoes, and apples. The breathable mesh window prevents moisture buildup and spoilage.
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback-box">
+      <h2>Share Your Experience</h2>
+      <p>Your honest feedback helps other shoppers make informed choices.</p>
+      <a id="amazon-review-btn"
+         href="https://www.amazon.in/review/create-review/?ie=UTF8&amp;channel=glance-detail&amp;asin=B0H1S1T2QP"
+         class="btn-amazon">
+        Share Your Feedback on Amazon
+      </a>
+      <p class="helper-note">Opens Amazon's “How was the item?” review form for this product.</p>
+    </section>
+
+    <!-- Remove this test-bar div once you finish testing -->
+    <div class="test-bar">
+      <div><strong>Test Mode (Remove before live print):</strong> Active ASIN: <span id="active-asin-label">B0H1S1T2QP</span></div>
+      <div class="test-bar-row">
+        <input id="asin-input" type="text" value="B0H1S1T2QP" maxlength="10" placeholder="Enter ASIN" />
+        <button type="button" id="apply-asin-btn">Apply</button>
+        <button type="button" id="live-asin-btn">Use Live (B0HJZXHX28)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_ASIN = "B0H1S1T2QP";
+      const btn = document.getElementById("amazon-review-btn");
+      const asinInput = document.getElementById("asin-input");
+      const activeLabel = document.getElementById("active-asin-label");
+      const applyBtn = document.getElementById("apply-asin-btn");
+      const liveBtn = document.getElementById("live-asin-btn");
+
+      let currentAsin = DEFAULT_ASIN;
+
+      function configureDeepLink(asin) {
+        currentAsin = asin.trim().toUpperCase();
+        activeLabel.textContent = currentAsin;
+        asinInput.value = currentAsin;
+
+        // Same URL Amazon's own "Write a product review" button uses.
+        // Opens the "How was the item?" form (stars, review text, photo, title).
+        // Signed-out shoppers see Amazon sign-in first, then return to this form.
+        btn.href = "https://www.amazon.in/review/create-review/?ie=UTF8&channel=glance-detail&asin=" + encodeURIComponent(currentAsin);
+      }
+
+      // Check query parameter override (?asin=XXXXXXXXXX)
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryAsin = (urlParams.get("asin") || "").trim().toUpperCase();
+      if (/^[A-Z0-9]{10}$/.test(queryAsin)) {
+        configureDeepLink(queryAsin);
+      } else {
+        configureDeepLink(DEFAULT_ASIN);
+      }
+
+      // Apply entered ASIN
+      applyBtn.addEventListener("click", function () {
+        const val = asinInput.value.trim().toUpperCase();
+        if (/^[A-Z0-9]{10}$/.test(val)) {
+          configureDeepLink(val);
+        } else {
+          alert("Please enter a valid 10-character alphanumeric ASIN (e.g., B0H1S1T2QP or B0HJZXHX28).");
+          asinInput.focus();
+        }
+      });
+
+      // Allow pressing Enter in input field
+      asinInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          applyBtn.click();
+        }
+      });
+
+      // Quick switcher to Live ASIN
+      liveBtn.addEventListener("click", function () {
+        configureDeepLink("B0HJZXHX28");
+      });
+    })();
+  </script>
+</body>
+</html>
